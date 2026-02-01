@@ -1,0 +1,29 @@
+create table quiz_state (
+    id Uint64,
+    question_index Uint64,
+    primary key ('id')
+)
+
+create table quiz_question (
+    id Uint64,
+    question String,
+    options Json,
+    correct Uint8,
+    primary key (id)
+);
+
+alter table quiz_state add column score Uint64;
+
+update quiz_state set score = 0;
+
+insert into quiz_question (id, question, options, correct) values
+    (0, 'Что такое Python?',Json('["Язык программирования", "Тип данных", "Музыкальный инструмент", "Змея на английском"]'), 0),
+    (1, 'Какая типизация в Python?', Json('["Слабая", "Сильная"]'), 1),
+    (2, 'Какой тип данных используется для хранения целых чисел?', Json('["int", "float", "str", "natural"]'), 0),
+    (3, 'Реализуют ли списки (list) в Python структуру данных массив?', Json('["Да", "Нет"]'), 1),
+    (4, 'Ключевое слово для объявления функции?', Json('["function", "func", "def", "Ключевого слова нет"]'), 2),
+    (5, 'Есть ли Python garbage collector?', Json('["Да", "Нет"]'), 0),
+    (6, 'Какой метод используется для конструирования объектов?', Json('["Метод с названием класса", "__create__", "__init__", "__new__"]'), 2),
+    (7, 'Какой код соответствует созданию объекта?', Json('["new Instance()", "make Instance()", "Instance()", "Нет правильного ответа"]'), 3),
+    (8, 'Какой метод используется для добавления элемента в список?', Json('["append","push", "put"]'), 0),
+    (9, 'Поддерживается ли цикл do while?', Json('["Да", "Нет"]'), 1);

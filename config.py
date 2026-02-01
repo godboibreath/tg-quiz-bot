@@ -1,4 +1,13 @@
-API_TOKEN = 'API-TOKEN'
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+
+API_TOKEN = os.getenv('API_TOKEN')
+IS_CLOUD=os.getenv('IS_CLOUD')
+YDB_DATABASE = os.getenv('YDB_DATABASE')
+YDB_ENDPOINT = os.getenv('YDB_ENDPOINT')
 
 DB_NAME = 'gbb_quiz_bot.db'
 
@@ -42,7 +51,7 @@ QUIZ_QUESTIONS = [
     {
         'question': 'Какой код соответствует созданию объекта?',
         'options': ['new Instance()', 'make Instance()', 'Instance()', 'Нет правильного ответа'],
-        'correct': 2
+        'correct': 3
     },
     {
         'question': 'Какой метод используется для добавления элемента в список?',
